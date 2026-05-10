@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amir Sohail — SEO Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --border: #222222;
+    --gold: #c9a84c;
+    --gold-light: #e8c76a;
+    --text: #f0ede8;
+    --muted: #888880;
+    --accent: #2a6e4e;
+    --accent-bright: #3a9e6e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Gold line top */
+  .top-bar {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 82px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--text);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 36px;
+  }
+
+  /* Contact row */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .contact-pill .icon {
+    font-size: 15px;
+  }
+
+  /* Social links */
+  .social-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+  }
+
+  .btn-linkedin {
+    background: #0077b5;
+    color: #fff;
+    border: 1px solid #0077b5;
+  }
+  .btn-linkedin:hover { background: #005f8e; border-color: #005f8e; }
+
+  .btn-facebook {
+    background: #1877f2;
+    color: #fff;
+    border: 1px solid #1877f2;
+  }
+  .btn-facebook:hover { background: #1260cc; border-color: #1260cc; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== SUMMARY ===== */
+  .summary-text {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #c8c4be;
+    max-width: 700px;
+  }
+
+  /* ===== CASE STUDIES ===== */
+  .cases-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .case-card:hover {
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  .case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .case-location {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  .case-duration {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .case-services {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .case-story {
+    font-size: 14px;
+    color: #a09c96;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .result-item {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 14px 16px;
+    border-radius: 2px;
+  }
+
+  .result-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .result-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .badge-ongoing {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    border: 1px solid var(--accent-bright);
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .service-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .service-item:hover { border-color: var(--gold); }
+
+  .service-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .service-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #c8c4be;
+  }
+
+  /* ===== WHY ME ===== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    padding: 28px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .why-icon { font-size: 28px; margin-bottom: 12px; }
+  .why-title { font-weight: 500; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .why-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 60px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn-primary {
+    background: var(--gold);
+    color: #0a0a0a;
+    border: none;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .cta-btn-primary:hover { background: var(--gold-light); }
+
+  .cta-btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .cta-btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.2s; }
+  section:nth-child(4) { animation-delay: 0.3s; }
+  section:nth-child(5) { animation-delay: 0.4s; }
+
+  @media (max-width: 600px) {
+    header, section { padding: 40px 24px; }
+    .cta-section { padding: 40px 24px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">SEO Portfolio</div>
+  <h1>Amir <span>Sohail</span></h1>
+  <p class="subtitle">SEO Specialist &amp; Digital Growth Consultant &nbsp;·&nbsp; Multan, Pakistan &nbsp;·&nbsp; 2+ Years Experience</p>
+
+  <div class="contact-row">
+    <a href="https://wa.me/923306914730" class="contact-pill" target="_blank">
+      <span class="icon">📱</span> +92 330 6914730
+    </a>
+    <a href="mailto:amirsohail32422@gmail.com" class="contact-pill">
+      <span class="icon">📧</span> amirsohail32422@gmail.com
+    </a>
+    <span class="contact-pill">
+      <span class="icon">📍</span> Multan, Pakistan
+    </span>
+  </div>
+
+  <div class="social-row">
+    <a href="https://www.linkedin.com/in/amirsohail12" class="social-btn btn-linkedin" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Profile
+    </a>
+    <a href="https://www.facebook.com/share/1CnjdoaUmQ/" class="social-btn btn-facebook" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook Profile
+    </a>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- SUMMARY -->
+<section>
+  <div class="section-label">About Me</div>
+  <p class="summary-text">
+    I help service-based businesses — especially HVAC and home services companies — rank higher on Google and generate consistent, qualified leads. With 2+ years of hands-on experience working with clients in Dubai and the USA, I focus on results that actually grow your business: more calls, more leads, more revenue.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES -->
+<section>
+  <div class="section-label">Case Studies</div>
+  <div class="cases-grid">
+
+    <!-- Case 1 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-title">Mastermind HVAC</div>
+        <span class="case-location">Dubai</span>
+      </div>
+      <div class="case-duration">⏱ 8 Months &nbsp;|&nbsp; Local SEO + Google My Business</div>
+      <p class="case-story">This client was invisible on Google Maps. After a full local SEO strategy and GMB overhaul, they broke into the top results for multiple high-intent keywords — bringing a steady flow of calls and WhatsApp leads every month.</p>
+      <div class="case-services">On-Page SEO · Technical SEO · Local Keyword Strategy · GMB Optimization</div>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-number">Top 5</span>
+          <div class="result-label">Google Maps Ranking</div>
+        </div>
+        <div class="result-item">
+          <span class="result-number">+320%</span>
+          <div class="result-label">Local Search Impressions</div>
+        </div>
+        <div class="result-item">
+          <span class="result-number">+185%</span>
+          <div class="result-label">Website Traffic</div>
+        </div>
+        <div class="result-item">
+          <span class="result-number">↑↑↑</span>
+          <div class="result-label">Calls & WhatsApp Leads</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-title">We Will Fix It</div>
+        <span class="case-location">Dubai</span>
+      </div>
+      <div class="case-duration">⏱ 6 Months &nbsp;|&nbsp; Full SEO Overhaul</div>
+      <p class="case-story">The website had deep technical issues holding back its rankings. After a complete audit and rebuild of their SEO foundation, organic traffic exploded and leads doubled within 6 months.</p>
+      <div class="case-services">Technical SEO · Content Strategy · Schema Markup · Competitor Analysis</div>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-number">+240%</span>
+          <div class="result-label">Organic Traffic (6 months)</div>
+        </div>
+        <div class="result-item">
+          <span class="result-number">18+</span>
+          <div class="result-label">Keywords in Google Top 10</div>
+        </div>
+        <div class="result-item">
+          <span class="result-number">2×</span>
+          <div class="result-label">Lead Form Submissions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-title">Bluebix HVAC</div>
+        <span class="case-location">Dubai</span>
+      </div>
+      <span class="badge-ongoing">● Ongoing</span>
+      <div class="case-duration">Full SEO Setup from Scratch</div>
+      <p class="case-story">Built the entire SEO foundation for a brand new website — from site structure and content to GMB setup and local SEO. Already seeing positive rankings and traffic growth in the early phase.</p>
+      <div class="case-services">New Website Development · SEO-First Architecture · GMB Setup · Monthly SEO Management</div>
+    </div>
+
+    <!-- Case 4 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-title">USA Clients</div>
+        <span class="case-location">United States</span>
+      </div>
+      <div class="case-duration">3 Short-Term SEO Campaigns</div>
+      <p class="case-story">Worked with 3 US-based service businesses on targeted keyword ranking and organic traffic growth. Delivered measurable improvements in search visibility and lead generation within tight timelines.</p>
+      <div class="case-services">Keyword Research · On-Page SEO · Organic Traffic Growth</div>
+    </div>
+
+    <!-- Case 5 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-title">Personal Niche Website</div>
+        <span class="case-location">Independent</span>
+      </div>
+      <div class="case-duration">Built · Scaled · Sold</div>
+      <p class="case-story">Built a niche website from scratch, grew it to consistent organic traffic through SEO content strategy, and successfully sold it — proving that my SEO skills work not just for clients, but in real competitive markets independently.</p>
+      <div class="case-services">Niche Research · Content SEO · Monetization · Website Sale</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section>
+  <div class="section-label">Services</div>
+  <div class="services-grid">
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">Local SEO &amp; Google Maps Ranking</span></div>
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">Google My Business Setup &amp; Optimization</span></div>
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">Technical SEO &amp; Website Audits</span></div>
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">On-Page SEO &amp; Content Strategy</span></div>
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">Competitor Analysis</span></div>
+    <div class="service-item"><div class="service-dot"></div><span class="service-name">Monthly SEO Management &amp; Reporting</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY ME -->
+<section>
+  <div class="section-label">Why Work With Me</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">HVAC Specialist</div>
+      <div class="why-desc">Specialized in HVAC &amp; home service businesses — I know exactly what keywords your customers search.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <div class="why-title">Data-Driven</div>
+      <div class="why-desc">Every decision is backed by data, not guesswork. You get clear reports showing real progress.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Clear Communication</div>
+      <div class="why-desc">Regular updates, honest timelines, and always available on WhatsApp when you need me.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <div class="why-title">Long-Term Partner</div>
+      <div class="why-desc">I don't just deliver a report and disappear — I grow with your business month over month.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to Rank Higher?</h2>
+  <p>Let's talk about your business goals and build a strategy that brings real leads.</p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/923306914730" class="cta-btn-primary" target="_blank">📱 WhatsApp Me Now</a>
+    <a href="mailto:amirsohail32422@gmail.com" class="cta-btn-secondary">📧 Send an Email</a>
+  </div>
+</div>
+
+<footer>
+  © 2025 Amir Sohail &nbsp;·&nbsp; SEO Specialist &nbsp;·&nbsp; Multan, Pakistan
+</footer>
+
+</body>
+</html>
